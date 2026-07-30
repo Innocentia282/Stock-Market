@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chart the Stock Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Signature element: live scrolling ticker tape -->
+  <div class="tape-wrap" aria-hidden="true">
+    <div class="tape" id="tape"></div>
+    <div class="tape" id="tape-dup"></div>
+  </div>
+
+  <div class="app">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark">&#9642;</span>
+        <div>
+          <h1>Chart the Stock Market</h1>
+          <p class="subhead">Live trend board &middot; updates pushed over WebSockets</p>
+        </div>
+      </div>
+      <div class="conn">
+        <span id="conn-dot" class="conn-dot"></span>
+        <span id="conn-label">connecting&hellip;</span>
+      </div>
+    </header>
+
+    <section class="panel add-panel">
+      <form id="add-form" autocomplete="off">
+        <label for="symbol-input">Ticker symbol</label>
+        <div class="add-row">
+          <input id="symbol-input" type="text" maxlength="6" placeholder="AAPL" />
+          <button type="submit">Add to board</button>
+        </div>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="chart-frame">
+        <canvas id="chart"></canvas>
+        <div id="empty-state" class="empty-state">
+          <p>The board is empty.</p>
+          <p class="empty-sub">Add a ticker above to plot its trend line.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel blotter-panel">
+      <div class="blotter-head">
+        <span>Symbol</span>
+        <span>Last</span>
+        <span>Chg</span>
+        <span></span>
+      </div>
+      <ul id="stock-list" class="blotter"></ul>
+    </section>
+
+    <footer>
+      <p>Prices are simulated for this demo. Add or remove a symbol in one tab and watch it update live in every other open tab.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
